@@ -8,43 +8,24 @@ public class PowerUps : MonoBehaviour
     public float duration = 5f;
     public float shrinkAmount = 0.5f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void OnTriggerEnter(Collider other){
         Pong ball = other.GetComponent<Pong>();
         if(ball == null){return;}
 
-        ApplyToNearestPaddle(ball.transform.position);
-        Destroy(gameObject);
-    }
+        var p1 = FindObjectOfType<Player1>();
+        var p2 = FindObjectOfType<Player2>();
 
-    // Update is called once per frame
-    void ApplyToNearestPaddle(Vector3 ballPosition){
-        GameObject[] paddles = GameObject.FindGameObjectsWithTag("Paddle");
-
-        GameObject closest = null;
-        float minDist = Mathf.Infinity;
-
-        foreach (GameObject paddle in paddles){
-            float dist = Vector3.Distance(ballPosition, paddle.transform.position);
-            if(dist < minDist){
-                minDist = dist;
-                closest = paddle;
+        if(ball.lastHitter == 1) {
+            ApplyToPlayer2(p2);
+        }else if(ball.lastHitter == 2) {
+            ApplyToPlayer1(p1);
+        }else{
+            if (Random.value < 0.5f) {
+                ApplyToPlayer1(p1);
+            }else {
+                ApplyToPlayer2(p2);}
             }
-        }
-
-        if(closest == null){return;} 
-
-        var paddleScript = closest.GetComponent<Player1>();
-
-        if(paddleScript == null){return;} 
-
-        if(power == Type.ReverseControls){
-            paddleScript.ReverseControls(duration);
-        }
-
-        if(power == Type.Shrink){
-            paddleScript.Shrink(duration, shrinkAmount);
-        }
-    
+            Destroy(gameObject);
     }
 }

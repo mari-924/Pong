@@ -16,10 +16,14 @@ public class Pong : MonoBehaviour
     private AudioSource audioSource;
     public float positionPitchAmount = 0.15f;
 
+    public int lastHitter = 0;
+
     [SerializeField]
     private int playerOneScore;
     [SerializeField]
     private int playerTwoScore;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,6 +46,16 @@ public class Pong : MonoBehaviour
 
     void OnCollisionEnter(Collision c)
     {
+        
+        if (c.gameObject.CompareTag("PowerUp"))
+        {
+            return;
+        }
+
+        if (c.gameObject.name == "Player 1") {lastHitter = 1;}
+        if (c.gameObject.name == "Player 2") {lastHitter = 2;}
+
+
         if(c.gameObject.CompareTag("Paddle")){
             Vector3 hitPoint = c.GetContact(0).point;
             float halfSize = c.collider.bounds.extents.z;
