@@ -21,9 +21,9 @@ public class Player2 : MonoBehaviour
     void Update()
     {
         if(Keyboard.current.upArrowKey.isPressed){
-            rb.linearVelocity = new Vector3(0, 0, speed);
+            rb.linearVelocity = new Vector3(0, 0, speed*flipControls);
         }else if(Keyboard.current.downArrowKey.isPressed){
-            rb.linearVelocity = new Vector3(0, 0, -speed);
+            rb.linearVelocity = new Vector3(0, 0, -speed*flipControls);
         }else{
             rb.linearVelocity = Vector3.zero;
         }

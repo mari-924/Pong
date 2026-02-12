@@ -13,8 +13,9 @@ public class PowerUps : MonoBehaviour
         Pong ball = other.GetComponent<Pong>();
         if(ball == null){return;}
 
-        var p1 = FindObjectOfType<Player1>();
-        var p2 = FindObjectOfType<Player2>();
+        var p1 = FindAnyObjectByType<Player1>();
+        var p2 = FindAnyObjectByType<Player2>();
+
 
         if(ball.lastHitter == 1) {
             ApplyToPlayer2(p2);
@@ -28,4 +29,34 @@ public class PowerUps : MonoBehaviour
             }
             Destroy(gameObject);
     }
+
+    void ApplyToPlayer1(Player1 p1) {
+        if (p1 == null) {
+            return;
+        }
+
+        if (power == Type.ReverseControls) {
+            p1.ReverseControls(duration);
+        }
+
+        if (power == Type.Shrink) {
+            p1.Shrink(duration, shrinkAmount);
+        }
+    }
+
+    void ApplyToPlayer2(Player2 p2) {
+        if (p2 == null) {
+            return;
+        }
+
+        if (power == Type.ReverseControls) {
+            p2.ReverseControls(duration);
+        }
+
+        if (power == Type.Shrink) {
+            p2.Shrink(duration, shrinkAmount);
+        }
+    }
+
+
 }

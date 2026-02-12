@@ -20,9 +20,9 @@ public class Player1 : MonoBehaviour
     // Update is called once per frame
     void Update(){
         if(Keyboard.current.wKey.isPressed){
-            rb.linearVelocity = new Vector3(0, 0, speed);
+            rb.linearVelocity = new Vector3(0, 0, speed*flipControls);
         }else if(Keyboard.current.sKey.isPressed){
-            rb.linearVelocity = new Vector3(0, 0, -speed);
+            rb.linearVelocity = new Vector3(0, 0, -speed*flipControls);
         }else{
             rb.linearVelocity = Vector3.zero;
         }
