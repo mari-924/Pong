@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class pong : MonoBehaviour
+public class Pong : MonoBehaviour
 {
     private Vector3 direction;
     public Vector3 spawn;
@@ -62,12 +62,29 @@ public class pong : MonoBehaviour
 
         if(c.gameObject.name == "Left Wall"){
             playerTwoScore++;
+
+            playerTwoText.color = Color.green;
+            Invoke(nameof(ResetP2Color), 0.5f);
+
             Instantiate(PointEffect, this.transform.position, Quaternion.identity);
             transform.position = spawn;
         } else if(c.gameObject.name == "Right Wall"){
             playerOneScore++;
+
+            playerOneText.color = Color.green;
+            Invoke(nameof(ResetP1Color), 0.5f);
+
             Instantiate(PointEffect, this.transform.position, Quaternion.identity);
             transform.position = spawn;
         }
     }
+
+    void ResetP1Color(){
+        playerOneText.color = Color.white;
+    }
+
+    void ResetP2Color(){
+        playerTwoText.color = Color.white;
+    }
+
 }
